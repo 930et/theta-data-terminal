@@ -2,10 +2,12 @@ FROM eclipse-temurin:24-jdk-noble
 
 RUN apt-get update && apt-get install -y gcc curl
 
-RUN curl -L -o ThetaTerminal.jar https://download-stable.thetadata.us
+WORKDIR /opt/thetadata
+RUN curl -L -o ThetaTerminalv3.jar https://download-unstable.thetadata.us/ThetaTerminalv3.jar
 
-EXPOSE 25510
-EXPOSE 10000
-EXPOSE 11000
+COPY entrypoint.sh /opt/thetadata/entrypoint.sh
+RUN chmod +x /opt/thetadata/entrypoint.sh
 
-CMD ["sh", "-c", "java -jar ThetaTerminal.jar $THETADATA_USERNAME $THETADATA_PASSWORD"]
+EXPOSE 25503
+
+ENTRYPOINT ["/opt/thetadata/entrypoint.sh"]
