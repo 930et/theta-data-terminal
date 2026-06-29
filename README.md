@@ -13,11 +13,9 @@
 
 ## Exposed Ports
 
-| Port    | Description          |
-|---------|----------------------|
-| `25510` | Default terminal port |
-| `10000` | Additional service    |
-| `11000` | Additional service    |
+| Port    | Description           |
+|---------|-----------------------|
+| `25503` | Default terminal port |
 
 ## Usage
 
@@ -33,9 +31,7 @@ docker build -t theta-data-terminal .
 docker run -d \
   -e THETADATA_USERNAME=your_username \
   -e THETADATA_PASSWORD=your_password \
-  -p 25510:25510 \
-  -p 10000:10000 \
-  -p 11000:11000 \
+  -p 25503:25503 \
   theta-data-terminal
 ```
 
@@ -55,9 +51,7 @@ services:
   theta-terminal:
     build: .
     ports:
-      - "25510:25510"
-      - "10000:10000"
-      - "11000:11000"
+      - "25503:25503"
     environment:
       - THETADATA_USERNAME=${THETADATA_USERNAME}
       - THETADATA_PASSWORD=${THETADATA_PASSWORD}
