@@ -6,10 +6,9 @@
 
 ## Environment Variables
 
-| Variable             | Description                  | Required |
-|----------------------|------------------------------|----------|
-| `THETADATA_USERNAME` | Your ThetaData username      | Yes      |
-| `THETADATA_PASSWORD` | Your ThetaData password      | Yes      |
+| Variable            | Description             | Required |
+|---------------------|-------------------------|----------|
+| `THETADATA_API_KEY` | Your ThetaData API key  | Yes      |
 
 ## Exposed Ports
 
@@ -29,8 +28,7 @@ docker build -t theta-data-terminal .
 
 ```bash
 docker run -d \
-  -e THETADATA_USERNAME=your_username \
-  -e THETADATA_PASSWORD=your_password \
+  -e THETADATA_API_KEY=your_api_key \
   -p 25503:25503 \
   theta-data-terminal
 ```
@@ -40,8 +38,7 @@ docker run -d \
 Create a `.env` file:
 
 ```
-THETADATA_USERNAME=your_username
-THETADATA_PASSWORD=your_password
+THETADATA_API_KEY=your_api_key
 ```
 
 Add to `docker-compose.yml`:
@@ -53,8 +50,7 @@ services:
     ports:
       - "25503:25503"
     environment:
-      - THETADATA_USERNAME=${THETADATA_USERNAME}
-      - THETADATA_PASSWORD=${THETADATA_PASSWORD}
+      - THETADATA_API_KEY=${THETADATA_API_KEY}
 ```
 
 Then run:
